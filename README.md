@@ -12,7 +12,7 @@ Selbstgebaute Spiele fürs iPad, jedes als eigenständige HTML-Datei, veröffent
 | [Schattenwacht](games/schattenwacht/) | Strategie | 1 Spieler | [spielen](https://claude.ai/artifact/W6ahJmnZJSy7zH1uRJkjaK) |
 | [Kampfkreis](games/kampfkreis/) | Kampf | 1–2 Spieler | [spielen](https://claude.ai/artifact/EXZKCeRA7D3GU3WhycA2wN) |
 | [Krawallkommando](games/krawall/) | Kampf | 1–2 Spieler | [spielen](https://claude.ai/artifact/HWq4nzeJ8ymb1sTLSxZbyh) |
-| [Neonnatter](games/neonnatter/) | Arcade | 1 Spieler | [spielen](https://claude.ai/artifact/JQtpVA2trXoYo38tJjAQDt) |
+| [Neonnatter](games/neonnatter/) | Arcade | 1–2 Spieler | [spielen](https://claude.ai/artifact/JQtpVA2trXoYo38tJjAQDt) |
 | [Neonfaust](games/neonfaust/) | Kampf | 1–2 Spieler | [spielen](https://claude.ai/artifact/AWPQWzmPgSavANSFJay2Gg) |
 | [Pixel-Kart Duell](games/pixelkart/) | Rennen | 1–2 Spieler | [spielen](https://claude.ai/artifact/9AYE2rPZiNYA9CgWGptwwA) |
 | [Moorvogel-Jagd](games/moorvogel/) | Duell | 1–4 Spieler | [spielen](https://claude.ai/artifact/7EArp6cQL365tBtaM8WT7Q) |
