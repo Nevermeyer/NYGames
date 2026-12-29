@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;background:#05060f;overflow:hidden;color:#eef3ff;
 *{box-sizing:border-box;min-width:0}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(3,4,12,0) 45%,rgba(3,4,12,.5) 100%)}
-#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#hud{--ms:clamp(150px,25vh,240px);position:fixed;inset:0;pointer-events:none;display:none}
 #hud.show{display:block}
 #stats{position:absolute;left:calc(16px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));font-size:17px;line-height:1.2;text-shadow:0 0 8px #000}
 #stats b{display:block;font-size:34px;font-weight:800;color:#39ff88;text-shadow:0 0 14px #39ff8899}
@@ -28,7 +28,8 @@ html,body{margin:0;height:100%;background:#05060f;overflow:hidden;color:#eef3ff;
 #evo i{display:block;width:170px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin:3px 0 2px;overflow:hidden}
 #evo u{display:block;height:100%;width:0;background:linear-gradient(90deg,#39ff88,#ffd23f);border-radius:4px;transition:width .2s}
 #evo small{display:block;font-size:12px;font-weight:500;color:#9fb0e8}
-#mini{position:absolute;left:calc(16px + env(safe-area-inset-left));top:calc(182px + env(safe-area-inset-top));width:118px;height:118px;border-radius:50%;opacity:.9}
+#mini{position:absolute;left:calc(16px + env(safe-area-inset-left));top:calc(206px + env(safe-area-inset-top));width:var(--ms);height:var(--ms);border-radius:50%;opacity:.94}
+#tmp{font-size:14px;font-weight:700;color:#20e3ff;margin-top:4px;transform-origin:0 50%}#tmp.go{animation:tmpg .9s ease-out}@keyframes tmpg{0%{transform:scale(1.7);color:#fff}100%{transform:none}}
 #lb{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));width:210px;margin:0;padding:10px 14px;list-style:none;
   background:rgba(8,10,30,.55);border-radius:16px;font-size:15px;line-height:1.5}
 #lb li{display:flex;gap:8px;white-space:nowrap}
@@ -110,7 +111,7 @@ button:active{transform:scale(.96)}
 @keyframes abp{to{box-shadow:0 0 34px var(--ac,#ffd23f),inset 0 0 14px var(--ac,#ffd23f)}}
 .types button{position:relative}.types u{position:absolute;right:-5px;top:-8px;text-decoration:none;font:800 10px "Baloo 2";color:#04140a;background:#ffd23f;border-radius:8px;padding:0 5px;line-height:15px}
 .abx{font-size:15px;color:#cfd8ff;margin:-4px auto 10px;max-width:640px}.abx b{color:var(--tc,#ffd23f)}
-#pus{position:absolute;left:calc(16px + env(safe-area-inset-left));top:calc(310px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
+#pus{position:absolute;left:calc(16px + env(safe-area-inset-left));top:calc(214px + var(--ms) + env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px}
 #pus div{display:grid;grid-template-columns:30px 76px;align-items:center;gap:6px;padding:3px 10px 3px 6px;border-radius:14px;background:rgba(8,10,30,.6);border:2px solid var(--c);font-size:20px;line-height:1}
 #pus i{display:block;height:7px;border-radius:4px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;font-size:13px;color:#cfd8ff;text-align:left;max-width:700px;margin:0 auto 10px;line-height:1.35}
@@ -220,7 +221,7 @@ button.big{position:relative}
 .wsS button{background:rgba(255,255,255,.05);border-radius:16px;padding:4px 4px 6px;border:2px solid transparent;color:#cfd8ff;font:700 14px "Baloo 2",system-ui,sans-serif;cursor:pointer;touch-action:manipulation;min-height:64px}
 .wsS button.sel{border-color:#c6ff3d;background:rgba(198,255,61,.1)}.wsS canvas{display:block;width:100%;height:44px}.wsS b{display:block;color:#fff}.wsS small{display:block;font-size:11px;color:#9fb0e8}
 .wsN{font-weight:700;color:#c6ff3d;margin:-2px auto 8px;font-size:15px}
-@media (max-width:600px),(max-height:520px){.dex{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.dex small{display:none}#lb{width:160px;font-size:13px}#mini{width:90px;height:90px}#boostBtn{width:100px;height:100px}#atkBtn{right:calc(146px + env(safe-area-inset-right));width:100px;height:100px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px}}
+@media (max-width:600px),(max-height:520px){.dex{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.dex small{display:none}#lb{width:160px;font-size:13px}#hud{--ms:100px}#boostBtn{width:100px;height:100px}#atkBtn{right:calc(146px + env(safe-area-inset-right));width:100px;height:100px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px}}
 </style>
 </head>
 <body>
@@ -229,7 +230,8 @@ button.big{position:relative}
 <div id="hud">
   <div id="stats">Länge<b id="len">0</b><span id="kills">0 erledigt</span>
     <div id="evo"><span id="evoName">Glühwurm</span><i><u id="evoBar"></u></i><small id="evoNext"></small></div>
-    <div id="hpW">❤️<i><u id="hpBar"></u></i></div></div>
+    <div id="hpW">❤️<i><u id="hpBar"></u></i></div>
+    <div id="tmp">⚡ Tempo ×1,00</div></div>
   <canvas id="mini"></canvas>
   <ol id="lb"></ol>
   <button id="pauseBtn" aria-label="Pause">II</button>
@@ -366,7 +368,9 @@ const DARK=['#0d5a32','#0a4f63','#5e1258','#6b560f','#6b2c10','#352a6b','#661a30
 const SKN=['Platin','Rubin','Saphir','Türkis','Gold','Koralle','Eisblau','Violett'];/* Farben ab Index 8: freischaltbar */
 const TINYN=['Krümel','Wuselchen','Pieps','Fitzel','Zwirbel','Knöpfchen','Flitz','Mini-Mo','Sprössi','Kringel'];
 const NAMES=['Funkelzahn','Glimmerli','Zischkopf','Lumina','Kringeline','Nebelnatter','Blitzschweif','Sirrus','Glutwurm','Quarzi','Wirbelwind','Nachtglanz','Spiralo','Prismara','Flackerfred','Zickzackzora','Leuchti','Schimmerkai'];
-const R0=2800,SP=8,CELL=80,SPEED=175,BOOST=380,TURN=4.6,BOTS=14,NATURAL=1500;
+const R0=2800,SP=8,CELL=80,SPEED=175,BOOST=380,TURN=4.6,BOTS=10,NATURAL=1500;
+/* Release 10.0: Arena-Tempo. Jede Stufe des Spielers macht ALLE Schlangen schneller (sanft eingeblendet); Lenkung und KI-Vorausschau wachsen mit. */
+const TMPS=.1;let TMP=1,tmpS=0;
 let R=R0,natTarget=NATURAL;
 /* Schlangenarten mit je 10 Entwicklungsstufen. Schwellen AT gelten für alle (Masse; Länge = Masse × 10).
    Werte werden von der vorigen Stufe geerbt: sog (Futter-Sog), boost (Kosten), shield (Panzer-Abklingzeit s, 0 = keiner),
@@ -623,7 +627,8 @@ const stageOf=m=>{let i=0;for(let k=0;k<AT.length;k++)if(m>=AT[k])i=k;return i};
 
 let W=0,H=0,dpr=1;
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr|0;cv.height=H*dpr|0;
-  const m=mini.clientWidth||118;mini.width=m*dpr|0;mini.height=m*dpr|0}
+  sizeMini()}
+function sizeMini(){const m=(mini.clientWidth||150)*dpr|0;if(mini.width!==m)mini.width=mini.height=m}
 addEventListener('resize',resize);resize();
 
 const save={best:0,color:0,stage:0,wins:0,type:0,st:null,tried:null,puN:0,pus:null,eaten:0,killsT:0,pat:0,unl:null,nu:false,
@@ -700,7 +705,7 @@ function addFood(x,y,v,ci,life){food.push({x,y,v,r:3.5+Math.min(9,v*1.6),ci,ph:M
 function spawnNatural(n){for(let i=0;i<n;i++){const d=Math.sqrt(Math.random())*(R-30),t=Math.random()*6.283;
   addFood(Math.cos(t)*d,Math.sin(t)*d,Math.random()<.85?1:2.5,Math.random()*COLORS.length|0,-1)}}
 
-function newWorld(){R=R0;famN.clear();fx=[];wxZ=[];bolts=[];ally=null;allyT=-1;wild=null;wildT=-1;trail=[];pups=[];snakes=[];food=[];natural=0;respawn=[];player=null;spawnNatural(NATURAL);for(let i=0;i<BOTS;i++)spawnBot(i<4);for(let i=0;i<WORMS;i++)spawnTiny()}
+function newWorld(){R=R0;famN.clear();fx=[];wxZ=[];bolts=[];ally=null;allyT=-1;wild=null;wildT=-1;trail=[];pups=[];snakes=[];food=[];natural=0;respawn=[];player=null;spawnNatural(NATURAL);TMP=1;tmpS=0;for(let i=0;i<BOTS;i++)spawnBot(i<3);for(let i=0;i<WORMS;i++)spawnTiny()}
 
 /* Raster für Kollisionen */
 const grid=new Map();let GX=[],GY=[],GR=[],GI=[],GP=[],GN=0,maxGR=0,HITP=0;
@@ -719,7 +724,7 @@ const OFFS=[0,.35,-.35,.7,-.7,1.1,-1.1,1.6,-1.6,2.2,-2.2,3.1];
 function ai(s,dt){
   s.boostT-=dt;s.boost=s.boostT>0&&s.mass>14;
   if(s.cnf>0){/* von der Leuchtspur verwirrt: torkelt vom Weg ab */s.ta=s.cnfA+Math.sin(T*7+s.id)*.7;s.boost=false;return}
-  s.think-=dt;if(s.think>0)return;s.think=s.skill;s.hunt=false;
+  s.think-=dt;if(s.think>0)return;s.think=s.skill/TMP;s.hunt=false;
   let des,tgt=null,bd=1e9;
   if(Math.hypot(s.x,s.y)>R-380)des=Math.atan2(-s.y,-s.x)+(Math.random()-.5)*.8;
   else{
@@ -750,7 +755,7 @@ function ai(s,dt){
     }
   }
   for(const b of bolts){if(b.hit||s.aggr>.8)continue;const dx=s.x-b.x,dy=s.y-b.y;if(dx*dx+dy*dy<(b.r+s.r+60)**2){des=Math.atan2(dy,dx);if(s.mass>14)s.boostT=.3;break}}/* Blitz-Warnring meiden */
-  const look=[s.r*2+30,s.r*3.5+70,s.r*5.5+140];let bestAng=des,bestClear=-1;
+  const look=[s.r*2+30*TMP,s.r*3.5+70*TMP,s.r*5.5+140*TMP];let bestAng=des,bestClear=-1;
   for(const o of OFFS){const a=des+o;let clear=0;
     for(const L of look){const x=s.x+Math.cos(a)*L,y=s.y+Math.sin(a)*L;if(outside(x,y,s.r+20)||hit(x,y,s.r+12,s.id,tgt&&HUNTP(s)?tgt.id:s.friend)||trail.length&&trailHit(x,y,s.r+4))break;clear++}
     if(clear===look.length){bestAng=a;bestClear=clear;break}
@@ -1055,8 +1060,8 @@ function update(dt){
     if(s.isP)playerInput(s);else ai(s,dt);wxAt(s);s.par-=dt;s.cnf-=dt;s.cnfCd-=dt;s.tr-=dt;if(s.mg>=0)megaTick2(s,dt);
     s.ab-=dt;s.abT-=dt;s.frz-=dt;s.hot-=dt;const act=s.abT>0;s.ghost=act&&hasL(s,9)||s.pu[5]>0||s.sst>0;
     const fz=s.frz>0?s.slw:1,dash=act&&(hasL(s,2)||hasL(s,7));
-    const E=EV(s),tr=TURN*E.turn/(1+(s.r-8)*.03)*(fz<.4?.3:1);let d=s.ta-s.a;d=Math.atan2(Math.sin(d),Math.cos(d));s.a+=Math.max(-tr*dt,Math.min(tr*dt,d));
-    const bo=s.boost&&s.mass>12;s.boosting=bo||dash;const v=(bo?BOOST*(cbOn(s,12)?1.35:1):SPEED)*E.speed*(dash?(hasL(s,7)&&s.abT>0?1.9:1.55):1)*fz*(s.ws>.3?wxA(s,'sp')||1:1)*(s.hurry?1.35:1)*(s.cnf>0?.75:1);
+    const E=EV(s),tr=TURN*TMP*E.turn/(1+(s.r-8)*.03)*(fz<.4?.3:1);let d=s.ta-s.a;d=Math.atan2(Math.sin(d),Math.cos(d));s.a+=Math.max(-tr*dt,Math.min(tr*dt,d));
+    const bo=s.boost&&s.mass>12;s.boosting=bo||dash;const v=(bo?BOOST*(cbOn(s,12)?1.35:1):SPEED)*TMP*E.speed*(dash?(hasL(s,7)&&s.abT>0?1.9:1.55):1)*fz*(s.ws>.3?wxA(s,'sp')||1:1)*(s.hurry?1.35:1)*(s.cnf>0?.75:1);
     s.x+=Math.cos(s.a)*v*dt;s.y+=Math.sin(s.a)*v*dt;s.travel+=v*dt;
     let p0=s.pts[0],dx=s.x-p0.x,dy=s.y-p0.y,dd=Math.hypot(dx,dy);
     while(dd>=SP){p0={x:p0.x+dx/dd*SP,y:p0.y+dy/dd*SP};s.pts.unshift(p0);dx=s.x-p0.x;dy=s.y-p0.y;dd=Math.hypot(dx,dy)}
@@ -1098,6 +1103,7 @@ function update(dt){
   fuTick(dt);trailTick(dt);
   if(snakes.some(s=>s.dead))snakes=snakes.filter(s=>!s.dead);
   for(let i=food.length-1;i>=0;i--){const f=food[i];if(f.life>0){f.life-=dt;if(f.life<=0){food[i]=food[food.length-1];food.pop()}}}
+  if(player&&!player.dead&&state==='play'){if(player.stage>tmpS)tmpS=player.stage;TMP+=(1+TMPS*tmpS-TMP)*Math.min(1,dt*1.5)}
   if(player&&!player.dead){const want=R0+Math.max(0,lenOf(player.mass)-2500)*.35;if(want>R)R+=Math.min(want-R,150*dt)}
   natTarget=Math.min(4500,NATURAL*(R/R0)**2|0);
   for(let i=pups.length-1;i>=0;i--){const u=pups[i];u.age+=dt;if(u.age>45){pups[i]=pups[pups.length-1];pups.pop()}}
@@ -1119,7 +1125,7 @@ function updCam(dt){
   else if(state==='title'){for(const s of snakes)if(!tgt||s.mass>tgt.mass)tgt=s}
   const z0=Math.min(W,H)/720;
   if(tgt){/* Zoom stufenlos nach Dicke und Länge (logarithmisch, sanft geglättet); Kamera blickt voraus und zoomt beim Boost leicht heraus */
-    const lz=1+(tgt.r-8)*.03+.24*Math.log(1+lenOf(tgt.mass)/900),zt=z0/lz*ZMF[tgt.isP?save.zm:1]*(tgt.boosting?.94:1),la=state==='play'?60/zt*.5+tgt.r*1.5:0;
+    const lz=1+(tgt.r-8)*.03+.24*Math.log(1+lenOf(tgt.mass)/900),wd=tgt.isP?1.12+Math.min(.3,(tgt.r-8)*.005):1,/* mehr Übersicht, je größer man ist */zt=z0/lz/wd*ZMF[tgt.isP?save.zm:1]*(tgt.boosting?.94:1),la=state==='play'?60/zt*.5+tgt.r*1.5:0;
     const k=Math.min(1,dt*(state==='title'?2:6));cam.x+=(tgt.x+Math.cos(tgt.a)*la-cam.x)*k;cam.y+=(tgt.y+Math.sin(tgt.a)*la-cam.y)*k;
     const zk=zt<cam.z?1.1:.7;cam.z*=Math.exp(Math.log(zt/cam.z)*Math.min(1,dt*zk))}
   if(!cam.z||!isFinite(cam.z))cam.z=z0;
@@ -1641,8 +1647,8 @@ function drawTrail(vx,vy){if(trail.length<2)return;for(const a of TSEG)a.length=
     const z=q.w*(q.ch?1.4:.9)*tw2*(1-age*.7);ctx.globalAlpha=Math.max(0,1-age)*q.f*.8;ctx.drawImage(q.ch?spr[3]:sp,q.x-z,q.y-z,z*2,z*2)}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
 /* Pfeil am Bildschirmrand zu einem Ziel außerhalb des Bildes */
-function edgeArrow(t,col,icon,rdy){const z=cam.z,sx=W/2+(t.x-cam.x)*z,sy=H/2+(t.y-cam.y)*z,mg=52;if(!(sx<0||sx>W||sy<0||sy>H))return;
-  const a=Math.atan2(sy-H/2,sx-W/2),k=Math.min((W/2-mg)/Math.abs(Math.cos(a)||1e-6),(H/2-mg)/Math.abs(Math.sin(a)||1e-6)),ex=W/2+Math.cos(a)*k,ey=H/2+Math.sin(a)*k;
+function edgeArrow(t,col,icon,rdy){const z=cam.z,sx=W/2+(t.x-cam.x)*z,sy=H/2+(t.y-cam.y)*z;if(!(sx<0||sx>W||sy<0||sy>H))return;
+  const a=Math.atan2(sy-H/2,sx-W/2),k=edgeK(a,34),ex=W/2+Math.cos(a)*k,ey=H/2+Math.sin(a)*k;
   ctx.save();ctx.translate(ex,ey);ctx.globalAlpha=rdy?.8+.2*Math.sin(T*8):.55;ctx.fillStyle=col;ctx.beginPath();ctx.arc(0,0,20,0,7);ctx.fill();ctx.rotate(a);ctx.beginPath();ctx.moveTo(32,0);ctx.lineTo(19,-10);ctx.lineTo(19,10);ctx.fill();ctx.rotate(-a);
   ctx.globalAlpha=1;ctx.font='20px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(icon,0,1);ctx.textBaseline='alphabetic';ctx.restore()}
 /* Power-up-Kugeln: Sprite je Art einmal vorrendern */
@@ -1768,8 +1774,9 @@ function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   if(player&&!player.dead){const d=Math.hypot(player.x,player.y);if(d>R-450){const a=Math.min(1,(d-(R-450))/400)*.5;
     const g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'rgba(255,46,136,0)');g.addColorStop(1,`rgba(255,46,136,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}}
-  if(ally&&!ally.dead&&player&&!player.dead&&state==='play'){/* Pfeil zum Gefährten am Bildschirmrand */const sx=W/2+(ally.x-cam.x)*z,sy=H/2+(ally.y-cam.y)*z,mg=52;
-    if(sx<0||sx>W||sy<0||sy>H){const a=Math.atan2(sy-H/2,sx-W/2),k=Math.min((W/2-mg)/Math.abs(Math.cos(a)||1e-6),(H/2-mg)/Math.abs(Math.sin(a)||1e-6)),ex=W/2+Math.cos(a)*k,ey=H/2+Math.sin(a)*k,rdy=player.fuCd<=0&&player.L2<0;
+  drawEdges();
+  if(ally&&!ally.dead&&player&&!player.dead&&state==='play'){/* Pfeil zum Gefährten am Bildschirmrand */const sx=W/2+(ally.x-cam.x)*z,sy=H/2+(ally.y-cam.y)*z;
+    if(sx<0||sx>W||sy<0||sy>H){const a=Math.atan2(sy-H/2,sx-W/2),k=edgeK(a,34),ex=W/2+Math.cos(a)*k,ey=H/2+Math.sin(a)*k,rdy=player.fuCd<=0&&player.L2<0;
       ctx.save();ctx.translate(ex,ey);ctx.globalAlpha=rdy?.8+.2*Math.sin(T*8):.55;ctx.fillStyle=LINES[ally.L].col;ctx.beginPath();ctx.arc(0,0,20,0,7);ctx.fill();ctx.rotate(a);ctx.beginPath();ctx.moveTo(32,0);ctx.lineTo(19,-10);ctx.lineTo(19,10);ctx.fill();ctx.rotate(-a);
       ctx.globalAlpha=1;ctx.font='20px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(rdy?'🧬':'💞',0,1);ctx.textBaseline='alphabetic';ctx.restore()}}
   if(wild&&!wild.dead&&player&&!player.dead&&player.L2>=0&&player.mg<0&&state==='play')edgeArrow(wild,MG[wild.wild].c,'🌌',true);
@@ -1784,9 +1791,38 @@ function drawMini(){
   mctx.fillStyle='rgba(10,14,40,.75)';mctx.beginPath();mctx.arc(m/2,m/2,m/2-2*dpr,0,7);mctx.fill();mctx.strokeStyle='#ff2e88';mctx.lineWidth=2*dpr;mctx.stroke();
   for(const z of wxZ){mctx.fillStyle=z.k?'rgba(32,227,255,'+(.28*z.a).toFixed(3)+')':'rgba(185,196,255,'+(.32*z.a).toFixed(3)+')';mctx.beginPath();mctx.arc(m/2+z.x*k,m/2+z.y*k,z.r*k,0,7);mctx.fill()}
   for(const u of pups){mctx.fillStyle=PU[u.k].c;const x=m/2+u.x*k,y=m/2+u.y*k,z=2.2*dpr;mctx.fillRect(x-z,y-z,z*2,z*2)}
-  for(const s of snakes){if(s.dead||fogHid(s))continue;const r=Math.max(1.6*dpr,Math.min(6*dpr,Math.sqrt(s.mass)*.35*dpr));
-    mctx.fillStyle=s.isP?'#fff':s.ally?'#ff9ad8':s.crown?'#ffd23f':COLORS[s.ci]+'aa';mctx.beginPath();mctx.arc(m/2+s.x*k,m/2+s.y*k,s.isP?r+2*dpr:r,0,7);mctx.fill()}
+  /* Bildausschnitt der Kamera */
+  if(state==='play'){const w=W/cam.z*k,h=H/cam.z*k;mctx.save();mctx.beginPath();mctx.arc(m/2,m/2,m/2-2*dpr,0,7);mctx.clip();mctx.fillStyle='rgba(255,255,255,.07)';mctx.strokeStyle='rgba(255,255,255,.4)';mctx.lineWidth=dpr;
+    mctx.beginPath();mctx.rect(m/2+cam.x*k-w/2,m/2+cam.y*k-h/2,w,h);mctx.fill();mctx.stroke();mctx.restore()}
+  /* Schlangen mit Körperlinie: grün = fressbar, rot = kann dich fressen, blau = etwa gleich groß */
+  mctx.lineCap=mctx.lineJoin='round';
+  for(const s of snakes){if(s.dead||s.isP||fogHid(s))continue;miniSnake(s,m,k,s.ally?'#ff9ad8':relCol(s))}
+  if(player&&!player.dead)miniSnake(player,m,k,'#ffffff');
 }
+function miniSnake(s,m,k,c){const x=m/2+s.x*k,y=m/2+s.y*k,r=s.tiny?1.5*dpr:Math.max(2.4*dpr,Math.min(7*dpr,s.r*k*1.5)),n=s.pts.length;mctx.strokeStyle=mctx.fillStyle=c;
+  if(!s.tiny&&n>4){const st=Math.max(4,n/28|0);mctx.globalAlpha=.75;mctx.lineWidth=Math.max(1.6*dpr,s.r*k*1.7);mctx.beginPath();mctx.moveTo(x,y);for(let i=st;i<n;i+=st)mctx.lineTo(m/2+s.pts[i].x*k,m/2+s.pts[i].y*k);mctx.stroke();mctx.globalAlpha=1}
+  mctx.beginPath();mctx.arc(x,y,r,0,7);mctx.fill();
+  if(s.isP||s.crown){mctx.strokeStyle=s.isP?'#39ff88':'#ffd23f';mctx.lineWidth=1.6*dpr;mctx.beginPath();mctx.arc(x,y,r+2.4*dpr,0,7);mctx.stroke()}}
+/* Verhältnis zum Spieler als Farbe (Minikarte und Randpfeile) */
+const relCol=s=>edible(s)?'#39ff88':danger(s)?'#ff4f7b':'#7fb4ff';
+/* ===== Release 10.0: Pfeile am Bildschirmrand zu den Schlangen außerhalb des Bildes ===== */
+const EDGN=['stats','mini','lb','pauseBtn','boostBtn','abBtn','atkBtn'];let edgL=[],edgR=[];
+/* 5× pro Sekunde: nächste Schlangen auswählen und die Flächen der Anzeigen merken */
+function edgePick(){const p=player;edgL.length=0;if(!p||p.dead||state!=='play')return;
+  for(const s of snakes){if(s.dead||s.isP||s.ally||s===wild||fogHid(s))continue;s.edD=Math.hypot(s.x-p.x,s.y-p.y);if(s.tiny&&s.edD>1300*TMP)continue;edgL.push(s)}
+  edgL.sort((a,b)=>a.edD-b.edD);let t=0,g=0;edgL=edgL.filter(s=>s.tiny?++t<=2:++g<=8);
+  edgR=EDGN.map(i=>$(i).getBoundingClientRect())}
+/* Abstand vom Bildmittelpunkt zum Rand in Richtung a, vor den Anzeigen gestoppt */
+function edgeK(a,mg){const c=Math.cos(a),n=Math.sin(a);let k=Math.min((W/2-mg)/Math.abs(c||1e-6),(H/2-mg)/Math.abs(n||1e-6));
+  for(let q=0;q<24;q++){const x=W/2+c*k,y=H/2+n*k;let ok=true;for(const r of edgR)if(x>r.left-mg&&x<r.right+mg&&y>r.top-mg&&y<r.bottom+mg){ok=false;break}if(ok)break;k*=.95}return k}
+function drawEdges(){const p=player,z=cam.z;if(!p||p.dead||state!=='play')return;
+  ctx.lineJoin='round';
+  for(let i=edgL.length-1;i>=0;i--){const s=edgL[i];if(s.dead)continue;const sx=W/2+(s.x-cam.x)*z,sy=H/2+(s.y-cam.y)*z,o=s.r*z;if(sx>-o&&sx<W+o&&sy>-o&&sy<H+o)continue;
+    const a=Math.atan2(sy-H/2,sx-W/2),q=s.tiny?7:Math.max(10,Math.min(24,14*Math.pow(s.mass/p.mass,.22))),k=edgeK(a,q+8),d=Math.hypot(s.x-p.x,s.y-p.y);
+    ctx.save();ctx.translate(W/2+Math.cos(a)*k,H/2+Math.sin(a)*k);ctx.rotate(a);ctx.globalAlpha=Math.max(.62,Math.min(1,1.3-d*z/(W*1.8)));
+    ctx.fillStyle=relCol(s);ctx.strokeStyle=s.crown?'#ffd23f':'rgba(4,6,20,.85)';ctx.lineWidth=s.crown?3:2.5;
+    ctx.beginPath();ctx.moveTo(q,0);ctx.lineTo(-q*.75,-q*.8);ctx.lineTo(-q*.3,0);ctx.lineTo(-q*.75,q*.8);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}
+  ctx.globalAlpha=1}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const score=s=>Math.round(s.mass*10);
 let hudT=0,hpP=-1;
@@ -1818,7 +1854,8 @@ function hud(dt){
     let nc=0;for(let k=0;k<CB.length;k++)if(cbOn(player,k)){if(++nc<=3)h+='<div class="cb" style="--c:'+PU[CB[k].a].c+';--d:'+PU[CB[k].b].c+'">'+cbIc(k)+' '+CB[k].n+'</div>'}
     if(nc>3)h+='<div class="cb" style="--c:#ffd23f;--d:#ff3df2">+'+(nc-3)+' Kombos</div>';
     if(h!==puHtml){puHtml=h;$('pus').innerHTML=h}}
-  drawMini();if(state==='play')checkUnl();
+  if(player){const t='⚡ Tempo ×'+(1+TMPS*tmpS).toFixed(1).replace('.',','),e=$('tmp');if(e.textContent!==t){e.textContent=t;e.classList.remove('go');if(tmpS){void e.offsetWidth;e.classList.add('go')}}}
+  sizeMini();edgePick();drawMini();if(state==='play')checkUnl();
 }
 /* Spezial-Knopf: Abklingring nur bei Änderung setzen */
 const abB=$('abBtn'),atB=$('atkBtn');
@@ -1835,7 +1872,7 @@ let toastTo=0,top1Run=false,lastRun=0;
 function evolve(s,ps){const e=EV(s),isNew=s.stage>save.st[s.L];if(isNew){save.st[s.L]=s.stage;if(s.L===0)save.stage=s.stage;store()}
   if(s.stage===MAXST){save.ef[s.L]=(save.ef[s.L]|0)+1;store()}
   slow=.6;flash=.55;flashC=e.rim||COLORS[s.ci];
-  toast((isNew?'NEU! ':'')+'Stufe '+s.stage+': '+e.name+'!\n'+e.perk);upgCard(LINES[s.L].evos[ps],e);[392,523,659,784,1046].forEach((f,i)=>tone(f*(1+s.stage*.04),.22,'triangle',.1,0,i*.08));
+  toast((isNew?'NEU! ':'')+'Stufe '+s.stage+': '+e.name+'!\n'+e.perk+'\n⚡ Alle Schlangen werden schneller!');upgCard(LINES[s.L].evos[ps],e);[392,523,659,784,1046].forEach((f,i)=>tone(f*(1+s.stage*.04),.22,'triangle',.1,0,i*.08));
   if(s.stage===MAXST&&finalT<0){finalT=FINALE;tick=0;hudT=0;setTimeout(()=>{if(state==='play'&&finalT>0){toast('FINALE!\nNoch 2 Minuten – werde so groß wie möglich!');tone(130,1,'sawtooth',.06,260)}},3300)}}
 /* Fähigkeiten-Zeilen: Balken für alt/neu, Zuwachs in Prozent */
 function abilRows(a,b){return ABIL.map(([k,n,f])=>{const nv=f(b),ov=a?f(a):nv;if(!nv&&!ov)return '';const mx=k==='food'?600:k==='sog'?450:k==='boost'?600:k==='shield'?320:k==='loot'?80:200;
@@ -1862,7 +1899,8 @@ function startGame(){
   wxZ=[];bolts=[];wxNext=14+Math.random()*8;ally=null;allyT=-1;player.fuCd=6;
   if(save.fu&&save.ally!==save.type){const a=player.a+2.5;spawnAlly(p.x+Math.cos(a)*300,p.y+Math.sin(a)*300,player.a,10)}
   abSetup();atkSetup();if(!save.tried.includes(save.type)){save.tried.push(save.type);store()}
-  if(save.sp8&&!save.sp9){save.sp9=true;store();toast('NEU! ⚔️ Angriff jetzt rechts neben Boost – einfach antippen\n✛ Zielhilfe für Biss und Strahl · Serien-Treffer machen mehr Schaden')}
+  if(save.sp9&&!save.sp10){save.sp10=true;store();toast('NEU! ⚡ Mit jeder Stufe werden alle Schlangen schneller\nPfeile am Rand: grün = fressbar, rot = gefährlich')}
+  else if(save.sp8&&!save.sp9){save.sp9=true;store();toast('NEU! ⚔️ Angriff jetzt rechts neben Boost – einfach antippen\n✛ Zielhilfe für Biss und Strahl · Serien-Treffer machen mehr Schaden')}
   else if(!save.sp8){save.sp8=save.sp9=true;store();toast('NEU! ⚔️ Attacken: '+ATK[save.type].i+' '+ATK[save.type].n+' mit dem Knopf unten rechts\nFressen nur Kleinere (grüner Ring) – an Größeren gleitest du vorbei')}
   else toast((rm?rm+'\n':'Linker Daumen lenkt · rechter Daumen boostet\n')+AB[save.type].i+' '+AB[save.type].n+': '+AB[save.type].t);
 }
@@ -1883,7 +1921,7 @@ function gameOver(){
 const LEG='<h4>Gegner</h4>'+PERS.map(P=>'<span>'+P.i+' <b>'+P.n+'</b>: '+P.t+'</span>').join('')+'<h4>Power-ups</h4>'+PU.map(P=>'<span>'+P.i+' <b>'+P.n+'</b>: '+P.t+' ('+P.d+' s)</span>').join('')+
   '<h4>Kampf</h4><span style="grid-column:1/-1">⚔️ <b>Attacken:</b> Jede Art hat eine eigene Attacke (Knopf unten rechts neben Boost, Taste F): Biss nach vorn, Schwanzpeitsche, Strahl voraus oder Schrei rund um den Kopf. Biss und Strahl zielen automatisch auf den Gegner im ✛ Fadenkreuz vor deinem Kopf; tippst du kurz vor Ende der Aufladung, kommt der Angriff von selbst. Treffer in Serie (binnen 2,5 s) machen je +10 % Schaden, bis +30 %. Jeder Treffer kostet Leben und Länge – je größer du im Vergleich bist, desto härter. Ist die Lebensleiste leer, ist die Schlange besiegt und lässt Lichtpunkte und manchmal ein Power-up fallen. Spezialfähigkeiten, Dornenhecke und Lavaspur treffen ebenfalls. Leben lädt sich nach 2,5 s ohne Treffer langsam auf.</span>'+
   '<span style="grid-column:1/-1">🍴 <b>Fressen</b> kannst du nur Schlangen, die mindestens 10 % kleiner sind als du (<b>grüner Ring</b>): einfach mit dem Kopf berühren. An größeren und gleich großen gleitest du vorbei – aber Größere (<b>pinker Ring</b>) können dich fressen. Panzer blockt einen Treffer, Startschutz und Schild machen unverwundbar. Die KI greift auch an, je nach Schwierigkeit (Einstellungen) aber schwächer als du. Der Rand ist nicht tödlich, du prallst ab und verlierst etwas Länge.</span>';
-function legend(){return LEG+'<h4>Wetter (zuschaltbar im Titel)</h4>'+WXT.map(W0=>'<span>'+W0.i+' <b>'+W0.n+'</b>: '+W0.t+'</span>').join('')+
+function legend(){return '<h4>Übersicht</h4><span>🗺️ <b>Minikarte und Randpfeile</b>: <b style="color:#39ff88">grün</b> = fressbar, <b style="color:#ff4f7b">rot</b> = kann dich fressen, <b style="color:#7fb4ff">blau</b> = etwa gleich groß, goldener Rand = Krone</span><span>⚡ <b>Arena-Tempo</b>: jede deiner Stufen macht alle Schlangen 10 % schneller</span>'+LEG+'<h4>Wetter (zuschaltbar im Titel)</h4>'+WXT.map(W0=>'<span>'+W0.i+' <b>'+W0.n+'</b>: '+W0.t+'</span>').join('')+
   '<span style="grid-column:1/-1">⚡ Blitze schlagen nur im Sturm ein: erst ein gelber Warnring (1,4 s), dann sind alle Schlangen darin kurz gelähmt. Manche Arten sind wetterfest (siehe Schlangenbuch).</span>'+
   '<h4>Fusion</h4><span style="grid-column:1/-1">🧬 Dein Gefährte (💞) schwimmt mit dir. Ist die Fusion bereit, triff ihn Kopf an Kopf: Hybridform mit den besten Werten beider Arten und beiden Spezialfähigkeiten, danach '+FU_CD+' s Pause.</span>'+MEGALEG+'<h4>Power-up-Kombos ('+save.cbs.length+'/'+CB.length+' entdeckt) – zwei Power-ups gleichzeitig</h4>'+
   CB.map((C,k)=>save.cbs.includes(k)?'<span>'+cbIc(k)+' <b>'+C.n+'</b>: '+C.t+'</span>':'<span class="unk">'+cbIc(k)+' ???</span>').join('')}
@@ -2186,7 +2224,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;let sdt=dt;if(slow>0){slow-=dt;sdt*=.4}if(hstop>0){hstop-=dt;sdt*=.15}if(flash>0)flash-=dt*1.6;
   if(state!=='pause')update(sdt);updCam(dt);draw();hud(dt);abHud();atkHud();if(bookOn)drawBook();if(skOn)drawSkins();if(hofOn&&hofTab!==1)drawHof();if(fuOn)drawFus();if(wsOn)drawWs();requestAnimationFrame(frame)}
 /* Test-Zugang für den Smoke-Test */
-window.__nn={MG,doAtk:s=>doAtk(s),hurt:(o,d,b)=>hurt(o,d,b,o.x,o.y,0),canEat,ATK,DIF,devour:(a,b)=>devour(a,b),famN,pwr,get wild(){return wild},spawnWild:()=>spawnWild(),megaFuse:()=>megaFuse(),get trail(){return trail},openWs,doMix:(a,b)=>doMix(a,b),newZone:()=>newZone(),get wxZ(){return wxZ},get bolts(){return bolts},boltAt:(x,y)=>{const b={x,y,r:240,t:1.4,T:1.4,pin:0,seed:1};bolts.push(b);return b},fuse:()=>fuse(),get ally(){return ally},hybEv,hybN,openFus,grantPU:(s,k)=>grantPU(s,k,s.x,s.y,false),CB,ACH,openAch,openHof,get cam(){return cam},checkUnl,get save(){return save},openSkins,spawnTiny:()=>spawnTiny(),get pups(){return pups},PU,PERS,get player(){return player},get fx(){return fx},get snakes(){return snakes},useAb:s=>useAb(s),get state(){return state},get finalT(){return finalT},set finalT(v){finalT=v},LINES};
+window.__nn={get TMP(){return TMP},get edgL(){return edgL},MG,doAtk:s=>doAtk(s),hurt:(o,d,b)=>hurt(o,d,b,o.x,o.y,0),canEat,ATK,DIF,devour:(a,b)=>devour(a,b),famN,pwr,get wild(){return wild},spawnWild:()=>spawnWild(),megaFuse:()=>megaFuse(),get trail(){return trail},openWs,doMix:(a,b)=>doMix(a,b),newZone:()=>newZone(),get wxZ(){return wxZ},get bolts(){return bolts},boltAt:(x,y)=>{const b={x,y,r:240,t:1.4,T:1.4,pin:0,seed:1};bolts.push(b);return b},fuse:()=>fuse(),get ally(){return ally},hybEv,hybN,openFus,grantPU:(s,k)=>grantPU(s,k,s.x,s.y,false),CB,ACH,openAch,openHof,get cam(){return cam},checkUnl,get save(){return save},openSkins,spawnTiny:()=>spawnTiny(),get pups(){return pups},PU,PERS,get player(){return player},get fx(){return fx},get snakes(){return snakes},useAb:s=>useAb(s),get state(){return state},get finalT(){return finalT},set finalT(v){finalT=v},LINES};
 requestAnimationFrame(frame);
 }
 </script>
