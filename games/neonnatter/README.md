@@ -1,14 +1,14 @@
 # Neonnatter
 
-Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen. Vorbild für die Mechanik: Slither.io (Name, Figuren und Grafik sind eigen).
+Schlangen-Arena-Spiel im Neon-Look, iPad quer, 1 Spieler gegen KI-Schlangen oder Duell auf zwei iPads. Vorbild für die Mechanik: Slither.io (Name, Figuren und Grafik sind eigen).
 
 - Artifact: https://claude.ai/artifact/JQtpVA2trXoYo38tJjAQDt
 - Quelle: `games/neonnatter/index.html` (eine eigenständige HTML-Datei)
-- Version: 8.0 (Stand der Spielebibliothek, 13 Updates)
+- Version: 11.0 (16 Updates)
 
 ## Entscheidungen
 
-- Spieler: allein gegen 14 KI-Schlangen
+- Spieler: allein gegen 10 KI-Schlangen, oder zwei Spieler auf je einem iPad mit 4 KI-Schlangen
 - Optik: Neon-Leuchten auf dunkler Arena mit Gitter, pinker Leuchtrand
 - Steuerung: schwebender Joystick (erscheint unter dem linken Daumen), Boost mit dem rechten Daumen (ganze rechte Hälfte); Tastatur (Pfeile/A-D, Leertaste) und Maus als Alternative
 
@@ -150,6 +150,31 @@ Diese Releases wurden aus der Spielebibliothek gebaut und veröffentlicht, der C
 - 7.0 (2026-12-12): Riesensturz: Kleinere besiegen Größere am Körper, Zufallsmodus für Startwurm und Fusion
 - 8.0 (2026-12-20): Attacken je Art mit Lebensleiste, Fressen nur Kleinere, KI-Schwierigkeit
 
+## Release 9.0 und 10.0 (aus der Live-Fassung übernommen, 29.12.2026)
+
+- 9.0 (2026-12-20): Angriff rechts neben Boost, Zielhilfe, Serien-Treffer, bessere iPad-Steuerung
+- 10.0 (2026-12-29): größere Minikarte, Randpfeile, 10 KI-Schlangen, Tempo aller Schlangen steigt je Stufe
+
+## Release 11.0 (fertig): Duell auf zwei iPads, 100 Attacken-Upgrades
+
+### Attacken-Upgrades
+- Tabelle `UPS`: je Art und Stufe (0–9) genau ein Upgrade mit eigenem Namen, automatisch mit der Stufe; alle bis zur aktuellen Stufe addieren sich (`upOf`). Beispiele: Sand Stufe 2 Doppelpeitsche, Meer Stufe 7 Dreizack, Techno Stufe 4 Doppelpuls, Drache Stufe 6 Hydrabiss
+- Wirkungen: Schaden, Reichweite, Aufladung, Breite, Nachschläge, zusätzliche Ausgangspunkte, Brand/Gift/Bremse/Frost/Verwirrung, Leben oder Länge stehlen, wegstoßen/heranziehen, jeder 3. Angriff stärker, Bonus gegen Größere/Geschwächte, Panzer durchdringen, Explosion, Kettensprung, Schutz, Tempo, Spezial laden
+- KI-Schlangen nutzen höchstens die ersten fünf Upgrades ihrer Art
+- Fusion: Auswahl (Spiel pausiert) je Stufe zwischen eigenem Upgrade und dem des Gefährten, dazu Schnellwahl. Letzte Wahl je Paar bleibt vorbelegt (`save.upk`, Bitmaske), „nicht mehr fragen“ auch in den Einstellungen (`save.upq`). Nach der Fusion gelten wieder die eigenen
+- Anzeige: ▲-Zähler am Angriffsknopf, Entwicklungs-Meldung, Pause, Schlangenbuch
+
+### Duell
+- Titel → 👥 Duell: ein iPad eröffnet, das andere tippt auf das offene Spiel. Ziel 3 min, 5 min oder 15 Punkte (höchstens 10 min); Gegner 3 Punkte, KI-Schlange 1 Punkt, bei Gleichstand zählt die Länge
+- Fortschritt: Fair (beide Stufe 1, ohne Kopfschmuck-Effekte) oder Eigener (Startstufe 1–4 nach bester Stufe der Art). Der Eröffner legt ihn für beide fest
+- 4 KI-Schlangen, 3 Würmchen, Arena-Radius 1900; ohne Wetter, Fusion, Leuchtspur und Finale. Rückkehr nach 3 s mit halber Masse (mindestens Startgröße) und 4 s Schutz
+- **Verbindung:** gewünscht war lokal per WLAN/Bluetooth ohne Konto. Das lässt die Artifact-Plattform nicht zu (WebRTC, fremde WebSockets und Bluetooth gesperrt). Gebaut mit der Artifact-Fähigkeit `room`: beide iPads online und bei Claude angemeldet, dasselbe Konto genügt; andere Konten brauchen eine Freigabe des Artifacts
+- **Technik:** nur `presence` in benannten Räumen (`nn-<code>`), Lobby über die Präsenz des Hauptraums. Gastgeber rechnet und sendet 15×/s einen Schnappschuss (gemessen höchstens 2,7 KB, Grenze 4 KB); der Gast lenkt seine Schlange selbst und sendet 20×/s Position sowie Zähler für Attacke/Spezial. Lichtpunkte liegen auf 560 festen Plätzen (Position aus Startwert, Platz, Generation), übertragen wird ein Zeichen je Platz
+- **Abbruch:** nach 3,5 s ohne Nachricht lenkt die KI die Schlange des anderen. Fällt der Gastgeber aus, rechnet der Gast weiter (Epoche `ep`, höhere gewinnt); wer zurückkommt, übernimmt seine Schlange wieder, auch nach Neuladen über „läuft, wieder einsteigen“
+- Zwei neue Erfolge: Waffenmeister (10/40/100 Upgrades), Duellmeister (1/5/20 Siege). Neue Speicherfelder: `upk`, `upq`, `nick`, `duN`, `duW`, `duF`, `duG`
+- Fähigkeiten des Artifacts: `room`, `ui` (`claims: all`, damit keine Leiste über dem Spiel liegt)
+- Geprüft mit zwei Browser-Seiten und nachgebildetem Raum (Verzögerung, Abbruch, Rollenwechsel, Neuladen). Offen: Test auf zwei echten iPads über den echten Raum
+
 ## Release 2 (geplant)
 
 - Skins/Muster zum Freischalten
@@ -157,5 +182,7 @@ Diese Releases wurden aus der Spielebibliothek gebaut und veröffentlicht, der C
 
 ## Release 3 (geplant)
 
-- Modi: Zeitrennen (3 min), Überleben, 2 Spieler gegenüber
+- Modi: Zeitrennen (3 min), Überleben, Koop zu zweit gegen die KI
+- Duell mit Wetter und Fusion; Turnier über mehrere Runden
+- Balancing der Attacken-Upgrades nach Spieltest
 - Erfolge, Schwierigkeitsstufen, Feinschliff (Partikel, Kamera-Wackeln, Musik)
