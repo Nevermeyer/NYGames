@@ -29,7 +29,7 @@ window.THEME=(function(){
 const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}};im.src=f.href}catch(e){}})();
 </script>
 <title>NY Games Bibliothek</title>
-<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele, gestaltet wie der Startbildschirm einer Spielkonsole: illustrierte Cover, Suche, Filter, Favoriten und Weiterspielen, dunkel oder hell. Der zweite Reiter Cloud und Verlauf zeigt laufende Claude-Code-Aufträge, den Update-Verlauf mit Version und Uhrzeit, ein Dashboard mit Pflegebedarf und drei Tagestipps. Über Verbessern und Neues Spiel beschreibt man einen Wunsch, klärt Rückfragen und startet eine Claude-Code-Sitzung.">
+<meta name="claude:search" content="Startseite und Spielebibliothek für selbstgebaute iPad-Spiele, gestaltet wie der Startbildschirm einer Spielkonsole: illustrierte Cover, Suche, Filter, Favoriten und Weiterspielen, im Liquid-Glass-Look, dunkel oder hell. Der zweite Reiter Cloud und Verlauf zeigt laufende Claude-Code-Aufträge, den Update-Verlauf mit Version und Uhrzeit, ein Dashboard mit Pflegebedarf und drei Tagestipps. Über Verbessern und Neues Spiel beschreibt man einen Wunsch, klärt Rückfragen und startet eine Claude-Code-Sitzung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -37,27 +37,42 @@ const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataU
 /* VOICE: der Startbildschirm einer eigenen Spielkonsole – ruhig, satt, Lust aufs Spielen
    IDEA: ein Regal voller Spiel-Cover, das große vorne ist das, was man zuletzt gespielt hat
    PICTURE: Hero-Cover des zuletzt gespielten Spiels, darunter illustrierte Cover-Kacheln
+   MATERIAL: Liquid Glass nur für die schwebende Bedienebene (Leiste, Info-Blase, Dialog, Bewertung, Hero-Tafel); Inhalte liegen auf ruhigem,
+   durchscheinendem Material ohne Blur. Koralle nur für die Hauptaktion. Ecken konzentrisch (Innenradius = Außenradius − Abstand)
    COLOUR and TYPE: tiefes Nachtblau #0b1630, Koralle #ff6b4a als Akzent, jedes Cover in eigenen Farben; Unbounded + Manrope
    LAYOUT: Kopf mit Suche, Hero, Filterchips, Raster aus Covern (4/3/2 Spalten) */
 :root{color-scheme:light dark;
-  --bg:light-dark(#eef2f8,#0a1222);--bg2:light-dark(#e1e8f2,#1a2740);--card:light-dark(#fff,#142039);
-  --ink:light-dark(#0f1a30,#eef3fb);--mute:light-dark(#5a6680,#a7b4cc);--line:light-dark(#d3dbe8,#2a3a5a);
+  --bg:light-dark(#eef2f8,#0a1222);--bg2:light-dark(rgba(24,52,110,.085),rgba(160,190,255,.1));--card:light-dark(rgba(255,255,255,.7),rgba(44,62,104,.42));
+  --ink:light-dark(#0f1a30,#eef3fb);--mute:light-dark(#5a6680,#a7b4cc);--line:light-dark(rgba(20,44,90,.14),rgba(190,210,255,.16));
   --shadow:light-dark(rgba(20,40,80,.25),rgba(0,0,0,.6));
-  --acc:#ff6b4a;--acc2:light-dark(#d9482a,#ff8a6e)}
+  --glass:light-dark(rgba(250,252,255,.62),rgba(22,33,62,.58));--glass2:light-dark(rgba(250,252,255,.86),rgba(19,29,54,.84));
+  --edge:inset 0 1px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.28)),inset 0 -1px 0 light-dark(rgba(255,255,255,.5),rgba(255,255,255,.07)),inset 0 0 0 1px light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));
+  --edge1:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));
+  --blur:blur(22px) saturate(1.8);--spring:cubic-bezier(.3,1.45,.5,1);--a1:#39ff9f;--a2:#3a0f5e;--a3:#ff4fd8;
+  --acc:#ff6b4a;--acc2:light-dark(#b93617,#ff8a6e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:100px;overflow-x:clip}
+/* Licht hinter dem Glas: Farben des Spiels aus der Hero-Kachel (setzt hero()) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60vmax 46vmax at 6% -6%,color-mix(in srgb,var(--a1) 26%,transparent),transparent 72%),
+  radial-gradient(64vmax 54vmax at 104% 22%,color-mix(in srgb,var(--a3) 24%,transparent),transparent 72%),
+  radial-gradient(70vmax 50vmax at 30% 112%,color-mix(in srgb,var(--a2) 42%,transparent),transparent 74%)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 h1,h2,.ttl{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
-header{display:flex;align-items:center;gap:16px;padding:22px 0 18px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+header{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:40;display:flex;align-items:center;gap:12px;height:64px;padding:0 8px 0 10px;margin:12px 0 20px}
+/* Glas auf ::before statt auf header, sonst würde die Leiste zum Bezugsrahmen der fest stehenden Reiter (Handy) */
+header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:32px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),0 14px 34px -16px var(--shadow)}
+/* Scroll-Kante: Inhalte laufen unter der Leiste weich aus */
+header::after{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-40px;height:128px;pointer-events:none;background:linear-gradient(var(--bg) 35%,transparent);opacity:0;transition:opacity .25s}
+body.scrolled header::after{opacity:.92}
+.logo{display:flex;align-items:center;gap:12px}
 .logo svg{width:44px;height:44px;flex:none}
-.logo h1{font-size:22px}
-.logo small{display:block;color:var(--mute);font-size:13px;font-weight:700}
-.search{position:relative;flex:1 1 260px;max-width:380px}
-.search input{width:100%;height:48px;border-radius:24px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+.logo h1{font-size:19px;white-space:nowrap}
+.search{position:relative;flex:1 1 120px;max-width:380px;margin-left:auto}
+.search input{width:100%;height:48px;border-radius:24px;border:1.5px solid transparent;background:var(--bg2);color:var(--ink);
   font:600 16px Manrope,system-ui,sans-serif;padding:0 18px 0 46px;outline:none}
 .search input:focus-visible{border-color:var(--acc)}
 .search svg{position:absolute;left:16px;top:14px;width:20px;height:20px;color:var(--mute)}
@@ -67,24 +82,27 @@ header{display:flex;align-items:center;gap:16px;padding:22px 0 18px;flex-wrap:wr
 body.dict .search input{padding-right:52px}
 .sortsel{height:48px;border-radius:24px;flex:none}
 .tag.nr{border:1.5px dashed var(--line);background:transparent}
-.stars{display:inline-flex;gap:2px}.stars button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--line);padding:0}
+.stars{display:inline-flex;gap:2px}.stars button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:color-mix(in srgb,var(--mute) 55%,transparent);padding:0}
 .stars button.on{color:#ffc531}.stars button:active{transform:scale(.9)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--card);
-  box-shadow:0 20px 50px -24px var(--shadow);text-decoration:none;min-height:340px}
-.hero .art{position:relative;min-height:260px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-radius:32px;overflow:hidden;background:linear-gradient(var(--h1,#16093a),var(--h2,#3a0f5e));
+  box-shadow:0 24px 60px -26px var(--shadow);text-decoration:none;min-height:380px}
+.hero::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
+.hero .art{position:absolute;inset:0 40% 0 0;-webkit-mask:linear-gradient(90deg,#000 90%,transparent);mask:linear-gradient(90deg,#000 90%,transparent)}
 .hero .art svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.hero .txt{position:relative;grid-column:2;margin:14px;border-radius:22px;background:light-dark(rgba(250,252,255,.76),rgba(14,22,44,.66));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge);padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;gap:12px;justify-content:center}
 .kick{font-size:13px;font-weight:800;color:var(--acc2)}
-.hero h2{font-size:clamp(32px,4.4vw,52px)}
-.hero p{margin:0;color:var(--mute);max-width:46ch}
+.hero h2{font-size:clamp(30px,3.7vw,46px);overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.hero p{margin:0;color:color-mix(in srgb,var(--ink) 84%,transparent);max-width:46ch}.hero .tag{color:var(--ink)}
 .play{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;height:52px;padding:0 26px;border-radius:26px;background:var(--acc);color:#0b1630;
   font-weight:800;font-size:17px;margin-top:6px;transition:transform .15s}
 .play svg{width:18px;height:18px}
-.hero:hover .play,.hero:active .play{transform:scale(1.04)}
+.hero:active .play{transform:scale(.96)}
+/* Getöntes Glas: nur für Hauptaktionen */
+.play,.newbtn,.btn.pri,.add .plus{background:linear-gradient(#ff8d6c,#ff6b4a 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.16),0 10px 22px -12px rgba(255,107,74,.85)}
 
 /* Weiterspielen */
 .recent{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 6px;margin-top:18px;scrollbar-width:none}
@@ -96,23 +114,25 @@ a{color:inherit}
 /* Filter */
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:34px 0 18px}
 .bar h2{font-size:26px;margin-right:auto}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);
+.bar h2 small{display:block;font:700 13px/1.4 Manrope,system-ui,sans-serif;color:var(--mute);margin-top:6px}
+.chips{display:flex;gap:8px;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}.chips::-webkit-scrollbar{display:none}.chips .chip{flex:none}
+body.searching :is(.hero,.recent,.peek){display:none}body.searching #pGames .bar{margin-top:8px}
+.chip{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);box-shadow:var(--edge1);color:var(--ink);
   font:700 15px Manrope,system-ui,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-select.chip{appearance:none;-webkit-appearance:none;padding-right:34px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:34px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
 
 /* Raster */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-bottom:20px}
-.card{position:relative;border-radius:22px;background:var(--card);box-shadow:0 10px 28px -18px var(--shadow);
-  transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(0,0,0,.6)}
-.card:active{transform:scale(.98)}
-.card a.cov{display:block;position:relative;aspect-ratio:4/3;text-decoration:none;overflow:hidden;border-radius:22px 22px 0 0}
+.card{position:relative;border-radius:26px;background:var(--card);box-shadow:var(--edge1),0 0 0 1px var(--line),0 14px 30px -20px var(--shadow);
+  transition:transform .35s var(--spring),box-shadow .2s ease;display:flex;flex-direction:column;padding:8px}
+@media(hover:hover){.card:hover{transform:translateY(-4px)}.hero:hover .play{transform:scale(1.04)}}
+.card:not(.tipon):active{transform:scale(.975)}
+.card a.cov{display:block;position:relative;aspect-ratio:4/3;text-decoration:none;overflow:hidden;border-radius:18px}
 .card.tipon{z-index:6}
 .card a.cov svg{position:absolute;inset:0;width:100%;height:100%}
-.card a.cov::after{content:"";position:absolute;inset:0}
-.card .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card a.cov::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.1)}
+.card .meta{padding:12px 8px 8px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card .ttl{font-size:17px;font-weight:600;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .card .ttl a{text-decoration:none}
 .card .ttl a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -120,23 +140,25 @@ select.chip{appearance:none;-webkit-appearance:none;padding-right:34px;backgroun
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
 .tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--bg2);color:var(--mute);white-space:nowrap}
 .tag.new{background:var(--acc);color:#0b1630}
-.fav{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
-  background:rgba(8,16,36,.45);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* Klares Glas ohne Blur: drei Flächen je Karte wären beim Scrollen auf dem iPad zu teuer */
+.fav{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(rgba(38,50,84,.66),rgba(8,16,36,.66));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:transform .3s var(--spring)}
+.fav:active{transform:scale(.88)}
 .fav svg{width:22px;height:22px}
 .fav[aria-pressed=true]{color:var(--acc)}
 .fav[aria-pressed=true] path{fill:currentColor}
 .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mute);font-weight:700}
 .empty button{margin-top:12px}
 footer{color:var(--mute);font-size:13px;padding:10px 0 40px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
-.edit{right:62px}.info{right:114px}
+.edit{right:64px}.info{right:114px}
 .info[aria-expanded=true]{background:var(--acc);color:#0b1630}
-.tip{position:absolute;top:62px;right:10px;left:10px;z-index:4;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px 16px;
-  box-shadow:0 18px 40px -12px rgba(0,0,0,.55);border:1.5px solid var(--line);font-size:14px;line-height:1.4}
-.tip::before{content:"";position:absolute;top:-8px;right:124px;width:14px;height:14px;background:var(--card);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
+.tip{position:absolute;top:66px;right:8px;width:max(100% - 16px,min(330px,100vw - 32px));z-index:4;background:var(--glass2);color:var(--ink);border-radius:18px;padding:14px 16px 16px;
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),0 22px 50px -14px rgba(0,0,0,.6);font-size:14px;line-height:1.4;transform-origin:calc(100% - 128px) 0;animation:bloom .32s var(--spring)}
+@keyframes bloom{from{opacity:0;transform:scale(.9)}}
 .tip{max-height:min(70vh,560px);overflow-y:auto}
 .ver{display:flex;align-items:center;gap:14px;line-height:1.3;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:700}
 .ver small{color:var(--mute);font-weight:600;font-size:12.5px}
-.vbig{font:800 22px/1 Unbounded,system-ui,sans-serif;color:var(--acc2);white-space:nowrap}
+.vbig{flex:none;font:800 22px/1 Unbounded,system-ui,sans-serif;color:var(--acc2);white-space:nowrap}
 ol.log{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
 ol.log li{display:flex;gap:10px;align-items:baseline}
 ol.log .lv{flex:none;min-width:42px;font-weight:800;font-size:13px;color:var(--acc2)}
@@ -152,11 +174,11 @@ ol.log small{display:block;color:var(--mute);font-size:12px}
 .sec{font:600 20px/1.1 Unbounded,system-ui,sans-serif;margin:30px 0 12px}
 .tip b{display:block;font-size:13px;color:var(--acc2);margin-bottom:6px}
 .tip ul{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:4px}
-.tip .btn{height:40px;font-size:14px;padding:0 16px}
+.tip .btn{height:44px;font-size:14px;padding:0 16px}
 .have{border-radius:16px;background:var(--bg2);padding:10px 14px;font-size:14px}
 .have summary{cursor:pointer;font-weight:800;min-height:28px;display:flex;align-items:center}
 .have ul{margin:6px 0 2px;padding-left:18px;color:var(--mute)}
-.idea{height:auto!important;min-height:40px;padding:8px 14px!important;text-align:left;line-height:1.3}
+.idea{height:auto!important;min-height:44px;padding:8px 14px!important;text-align:left;line-height:1.3}
 .idea.ai{border-style:dashed}
 .slabel{font-size:13px;font-weight:800;color:var(--mute);margin:2px 0 -4px}
 .fastsw{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 14px;border-radius:16px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -166,27 +188,27 @@ ol.log small{display:block;color:var(--mute);font-size:12px}
 .fastsw[aria-checked=true]{border-color:var(--acc)}.fastsw[aria-checked=true] .knob{background:var(--acc)}.fastsw[aria-checked=true] .knob::after{transform:translateX(22px)}
 .newbtn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--acc);color:#0b1630;font:800 16px Manrope,system-ui,sans-serif;cursor:pointer}
 .newbtn svg{width:18px;height:18px}
-.themebtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s}
+.themebtn{width:48px;height:48px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s}
 .themebtn:active{transform:rotate(-20deg) scale(.94)}
 .themebtn svg{width:22px;height:22px}
-.add{border:2px dashed var(--line);background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;gap:6px;padding:30px 16px;cursor:pointer;color:var(--mute);font:700 15px Manrope,system-ui,sans-serif;min-height:260px;border-radius:22px}
+.add{border:2px dashed var(--line);background:transparent;box-shadow:none;display:grid;place-items:center;text-align:center;gap:6px;padding:30px 16px;cursor:pointer;color:var(--mute);font:700 15px Manrope,system-ui,sans-serif;min-height:260px;border-radius:26px}
 .add b{display:block;font:600 17px Unbounded,system-ui,sans-serif;color:var(--ink)}
 .add .plus{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#0b1630;display:grid;place-items:center;margin:0 auto 6px;font:800 34px/1 Manrope,sans-serif}
 .add:hover{border-color:var(--acc)}
 /* Auftrags-Dialog */
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(4,10,24,.62);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet{position:fixed;inset:0;z-index:50;background:light-dark(rgba(20,34,66,.34),rgba(4,8,20,.5));display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
 .sheet[hidden]{display:none}
-.box{width:min(640px,100%);max-height:100%;overflow-y:auto;background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 80px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px}
+.box{width:min(640px,100%);max-height:100%;overflow-y:auto;background:var(--glass2);-webkit-backdrop-filter:blur(34px) saturate(1.8);backdrop-filter:blur(34px) saturate(1.8);border-radius:32px;padding:clamp(20px,3vw,32px);box-shadow:var(--edge),0 30px 80px -20px rgba(0,0,0,.6);animation:bloom .38s var(--spring);display:flex;flex-direction:column;gap:14px}
 .box .top{display:flex;align-items:center;gap:14px}
 .box .top svg{width:64px;height:48px;border-radius:12px;flex:none}
 .box h3{font:800 24px/1.1 Unbounded,system-ui,sans-serif;margin:0;margin-right:auto;text-wrap:balance}
 .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font:700 22px/1 Manrope,sans-serif;cursor:pointer;flex:none}
 .steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--acc)}
-.box label.l{font-weight:800}
-.box textarea,.box input.own{width:100%;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;padding:12px 14px;outline:none}
+#shArt{flex:none}#shBody{display:flex;flex-direction:column;gap:14px}.box label.l{font-weight:800}
+.box textarea,.box input.own{width:100%;border-radius:16px;border:1.5px solid var(--line);background:light-dark(rgba(255,255,255,.75),rgba(6,12,28,.5));color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;padding:12px 14px;outline:none}
 .box textarea{min-height:120px;resize:vertical}
 .box textarea:focus,.box input.own:focus{border-color:var(--acc)}
-.sugg{display:flex;gap:8px;flex-wrap:wrap}.sugg .chip{height:40px;font-size:14px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap}.sugg .chip{height:44px;font-size:14px}
 .qs{display:flex;flex-direction:column;gap:16px}
 .qq{display:flex;flex-direction:column;gap:8px}
 .hint{color:var(--mute);font-size:14px;margin:0}
@@ -195,8 +217,9 @@ ol.log small{display:block;color:var(--mute);font-size:12px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .out{white-space:pre-wrap;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px;font:500 14px/1.5 ui-monospace,Menlo,monospace;margin:0;max-height:260px;overflow:auto}
 .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.btn{height:48px;padding:0 20px;border-radius:24px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 16px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#0b1630}
+.btn{height:48px;padding:0 20px;border-radius:24px;border:1.5px solid var(--line);background:var(--bg2);transition:transform .3s var(--spring);color:var(--ink);font:800 16px Manrope,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.pri{border-color:transparent;background-origin:border-box;color:#0b1630}
+:is(.btn,.newbtn,.chip,.mic):active{transform:scale(.96)}
 .btn:disabled{opacity:.45;cursor:default}
 
 .sent{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:var(--bg2)}
@@ -226,7 +249,7 @@ ol.log small{display:block;color:var(--mute);font-size:12px}
 .steps span{flex:1;height:5px;border-radius:9px;background:var(--line)}
 .steps span.ok{background:#3ecf8e}.steps span.now{background:#4aa8ff;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.4}}
-.ditem .act{align-self:center;font-weight:800;font-size:13px;color:var(--acc2);white-space:nowrap;background:none;border:0;padding:4px;cursor:pointer;font-family:inherit}
+.ditem .act{align-self:center;font-weight:800;font-size:13px;color:var(--acc2);white-space:nowrap;background:none;border:0;padding:4px;min-height:44px;cursor:pointer;font-family:inherit}
 .ditem.err{border-color:#ff5d5d66}
 .jobs[hidden]{display:none}.jobs h3{font:700 15px Manrope,system-ui,sans-serif;color:var(--mute);margin:0}
 .job{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
@@ -234,11 +257,13 @@ ol.log small{display:block;color:var(--mute);font-size:12px}
 .job span{flex:1;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .job small{color:var(--mute);font-size:13px;white-space:nowrap}
 ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
-/* Tabs: Alle Spiele | Cloud & Verlauf */
-.tabs{display:flex;gap:6px;padding:5px;border-radius:30px;background:var(--bg2);border:1.5px solid var(--line);width:max-content;max-width:100%;margin:0 0 22px}
-.tab{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 22px;border-radius:24px;border:0;background:transparent;color:var(--mute);font:800 16px Manrope,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+/* Tabs: Alle Spiele | Cloud & Verlauf.
+   Die Linse (::before) gleitet zum aktiven Reiter; Lage und Breite setzt lens() */
+.tabs{position:relative;display:flex;flex:none;padding:2px;border-radius:24px;background:var(--bg2)}
+.tabs::before{content:"";position:absolute;top:2px;left:0;height:44px;width:var(--lw,0);transform:translateX(var(--lx,0));border-radius:22px;background:light-dark(#fff,rgba(190,212,255,.2));box-shadow:var(--edge),0 6px 16px -8px var(--shadow);transition:transform .45s var(--spring),width .3s ease}
+.tab{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;border:0;background:transparent;color:var(--mute);font:800 15px Manrope,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:color .2s}
 .tab svg{width:20px;height:20px;flex:none}
-.tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 6px 16px -10px var(--shadow)}
+.tab[aria-selected=true]{color:var(--ink)}
 .badge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#4aa8ff;color:#06142c;font-size:12.5px;display:inline-grid;place-items:center}
 .badge.warn{background:#ffb84a}
 .peek{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;font-weight:700;font-size:14.5px}
@@ -257,7 +282,7 @@ ol.how{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Spielzeit & Daumen */
-.rate{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:24px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);max-width:calc(100vw - 32px);animation:rise .25s ease-out}
+.rate{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:28px;background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),0 18px 44px -14px var(--shadow);max-width:calc(100vw - 32px);animation:rise .25s ease-out}
 .rate[hidden]{display:none}
 .badge[hidden],.peek[hidden]{display:none}
 .wq li>svg{width:40px;height:30px;border-radius:8px;flex:none}
@@ -373,13 +398,25 @@ body.dict .mic{display:inline-flex}
 .gopt .sugg{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
 .gopt .chip,.sugg.gl .chip{height:auto;min-height:44px;padding:8px 14px;text-align:left;font-size:14px;line-height:1.25}
 .gopt .tk em{font-style:normal}
+.gopt .tipc:not(.main) .btn.pri{background:var(--bg2);border-color:var(--line);box-shadow:none;color:var(--ink)}
 @media(max-width:1000px){.gopt{grid-template-columns:1fr}}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.tips{grid-template-columns:1fr 1fr}.tipc.main{grid-column:1/-1}}
-@media(max-width:760px){.panels,.tips{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{padding:0 16px}}
+@media(max-width:760px){.panels,.tips{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.newbtn{width:48px;padding:0;justify-content:center;flex:none}.newbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:900px){.logo>div{display:none}}
+/* Handy: Reiter als schwebende Glasleiste unten, in Daumenreichweite */
+@media(max-width:760px){.tabs{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px;border-radius:30px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),0 16px 40px -14px var(--shadow)}
+  .tabs::before{top:6px;height:48px;border-radius:24px}.tab{height:48px}
+  .wrap{padding-bottom:84px}.rate{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 72px)}.sheet{align-items:flex-end}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{grid-template-columns:1fr}.hero .art{min-height:220px}}
-@media(max-width:600px){.search{max-width:none;flex:1 1 200px}.card p{display:none}.bar h2{width:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{grid-template-columns:1fr;padding-top:210px}.hero .art{inset:0 0 auto;height:260px;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}.hero .txt{grid-column:1;margin:10px}}
+@media(max-width:600px){.search{max-width:none}.card p{display:none}#pCloud .bar h2{width:100%}}
+@media(max-width:480px){.card .fav{width:44px;right:10px;top:10px}.card .edit{display:none}.card .info{right:58px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}.tip,.box{animation:none}}
+/* Lesbarkeit vor Effekt: weniger Transparenz, mehr Kontrast oder kein backdrop-filter → deckende Flächen */
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--glass:light-dark(#fff,#16213e);--glass2:var(--glass);--card:light-dark(#fff,#142039);--blur:none;--line:light-dark(#7c8aa5,#6d80a8)}
+  body::before{display:none}.hero .txt{background:var(--glass)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:light-dark(#fff,#16213e);--glass2:var(--glass)}.hero .txt{background:var(--glass)}}
 </style>
 </head>
 <body>
@@ -387,25 +424,17 @@ body.dict .mic{display:inline-flex}
   <header>
     <div class="logo">
       <svg viewBox="0 0 180 180" aria-hidden="true" style="border-radius:13px"><defs><linearGradient id="nyb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#ff2e74"/></linearGradient><linearGradient id="nyb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe3ea"/></linearGradient></defs><rect width="180" height="180" fill="url(#nyb1)"/><circle cx="150" cy="30" r="46" fill="#fff" opacity=".12"/><ellipse cx="90" cy="146" rx="70" ry="8" fill="#7a0b33" opacity=".25"/><path d="M48 58h84a30 30 0 0 1 29 37l-9 34a17 17 0 0 1-30 6l-15-19H73l-15 19a17 17 0 0 1-30-6l-9-34a30 30 0 0 1 29-37z" fill="url(#nyb2)"/><path d="M38 88h8v-8h8v8h8v8h-8v8h-8v-8h-8z" fill="#2b2f4a"/><circle cx="136" cy="82" r="6" fill="#ffc531"/><circle cx="148" cy="94" r="6" fill="#22c7a9"/><path d="M74 104V80l17 24V80M97 80l9 12 9-12M106 92v12" fill="none" stroke="#ff3a6e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><h1>NY Games</h1><small id="count">Spielebibliothek</small></div>
+      <div><h1>NY Games</h1></div>
     </div>
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen"><button type="button" class="mic" data-mic="q" aria-label="Suche einsprechen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Sprechen</span></button></label>
-    <select class="chip sortsel" id="sort" aria-label="Sortierung">
-      <option value="new">Neueste zuerst</option>
-      <option value="played">Zuletzt gespielt</option>
-      <option value="time">Meiste Spielzeit</option>
-      <option value="rate">Beste Bewertung</option>
-      <option value="az">A bis Z</option>
-    </select>
-    <button class="themebtn" id="themeBtn" aria-label="Darstellung wechseln"></button>
-    <button class="newbtn" id="newGame"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Neues Spiel</button>
-  </header>
-
   <nav class="tabs" role="tablist" aria-label="Bereiche">
     <button class="tab" role="tab" id="tGames" data-tab="games" aria-controls="pGames"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Alle Spiele</button>
     <button class="tab" role="tab" id="tCloud" data-tab="cloud" aria-controls="pCloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.4 4.4 0 0 0 7 18z"/></svg>Cloud &amp; Verlauf<span class="badge" id="tBadge" hidden></span></button>
   </nav>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Spiel suchen" autocomplete="off" aria-label="Spiel suchen"><button type="button" class="mic" data-mic="q" aria-label="Suche einsprechen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Sprechen</span></button></label>
+    <button class="themebtn" id="themeBtn" aria-label="Darstellung wechseln"></button>
+    <button class="newbtn" id="newGame"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Neues Spiel</span></button>
+  </header>
 
   <section id="pGames" role="tabpanel" aria-labelledby="tGames">
   <a class="hero" id="hero" href="#"></a>
@@ -413,7 +442,14 @@ body.dict .mic{display:inline-flex}
   <a class="peek" id="peek" href="#cloud" hidden></a>
 
   <div class="bar">
-    <h2>Alle Spiele</h2>
+    <h2>Alle Spiele<small id="count" aria-live="polite"></small></h2>
+    <select class="chip sortsel" id="sort" aria-label="Sortierung">
+      <option value="new">Neueste zuerst</option>
+      <option value="played">Zuletzt gespielt</option>
+      <option value="time">Meiste Spielzeit</option>
+      <option value="rate">Beste Bewertung</option>
+      <option value="az">A bis Z</option>
+    </select>
     <div class="chips" id="chips"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -508,7 +544,7 @@ const PERF={
 };
 const BASE='https://claude.ai/artifact/';
 /* Stand der Bibliothek selbst und Verlauf globaler Aufträge (Skill global schreibt hier fort, live nur diese Zeile) */
-const LIB={v:'7.1',up:'2026-12-20T16:55:00Z',log:[{v:'7.1',at:'2026-12-20T16:55:00Z',k:'app',t:'Spracheingabe in der Suche, Sortierung nach Spielzeit und Sterne-Bewertung'},{v:'7.0',at:'2026-12-15T00:06:00Z',k:'app',t:'Release-Notizen, Spielzeit & Daumen, Messverlauf je Version, Auftrags-Warteschlange'},{v:'6.9',at:'2026-12-14T00:06:00Z',k:'skills',t:'Neuer Skill release: Rückfragen, Plan mit Freigabe, Optimierung, Auslieferung'},{v:'6.9',at:'2026-12-12T13:31:00Z',k:'app',t:'Icon „Glanz-Gamepad“ für Logo, Tab und Homebildschirm'},{v:'6.8',at:'2026-12-12T13:28:00Z',k:'app',t:'Neues Logo und Homebildschirm-Icon: NY im Gamepad'},{v:'6.7',at:'2026-12-12T01:05:00Z',k:'app',t:'Globale Aufträge: Bibliothek, alle Spiele, Skills – mit Ideen'}]};
+const LIB={v:'8.0',up:'2027-01-02T01:22:34Z',log:[{v:'8.0',at:'2027-01-02T01:22:34Z',k:'app',t:'Liquid Glass: schwebende Leiste, Licht vom Spiel, schnellere Suche, größere Tippflächen'},{v:'7.1',at:'2026-12-20T16:55:00Z',k:'app',t:'Spracheingabe in der Suche, Sortierung nach Spielzeit und Sterne-Bewertung'},{v:'7.0',at:'2026-12-15T00:06:00Z',k:'app',t:'Release-Notizen, Spielzeit & Daumen, Messverlauf je Version, Auftrags-Warteschlange'},{v:'6.9',at:'2026-12-14T00:06:00Z',k:'skills',t:'Neuer Skill release: Rückfragen, Plan mit Freigabe, Optimierung, Auslieferung'},{v:'6.9',at:'2026-12-12T13:31:00Z',k:'app',t:'Icon „Glanz-Gamepad“ für Logo, Tab und Homebildschirm'},{v:'6.8',at:'2026-12-12T13:28:00Z',k:'app',t:'Neues Logo und Homebildschirm-Icon: NY im Gamepad'},{v:'6.7',at:'2026-12-12T01:05:00Z',k:'app',t:'Globale Aufträge: Bibliothek, alle Spiele, Skills – mit Ideen'}]};
 const LIBG={id:'bibliothek',t:'Bibliothek',u:'Lzuxjr17RRcYHdE2N22HLu',v:LIB.v,up:LIB.up,log:LIB.log,art:'grid',c:['#0a1222','#142039','#ff6b4a','#4aa8ff']};
 /* Bereiche für globale Aufträge (/global) mit passenden Ideen */
 const SCOPE={
@@ -597,6 +633,7 @@ function hero(){
   const last=Object.entries(st.played).sort((a,b)=>b[1]-a[1])[0];
   const g=(last&&GAMES.find(x=>x.id==last[0]))||[...GAMES].sort((a,b)=>b.up.localeCompare(a.up))[0];
   const h=$('#hero');h.href=href(g);h.dataset.id=g.id;h.setAttribute('aria-label',g.t+' spielen');
+  const R=document.documentElement.style;h.style.setProperty('--h1',g.c[0]);h.style.setProperty('--h2',g.c[1]);R.setProperty('--a1',g.c[2]);R.setProperty('--a2',g.c[1]);R.setProperty('--a3',g.c[3]);
   h.innerHTML=`<div class="art">${cover(g,'h')}</div><div class="txt"><span class="kick">${last?'Weiterspielen':'Neu in der Bibliothek'}</span><h2>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="tags"><span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span>${vlab(g)?`<span class="tag">${vlab(g)} · ${when(g.up)}</span>`:''}</div><span class="play"><svg viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>Jetzt spielen</span></div>`;
   const rec=Object.entries(st.played).sort((a,b)=>b[1]-a[1]).slice(1,9).map(([id])=>GAMES.find(x=>x.id==id)).filter(Boolean);
   $('#recent').innerHTML=rec.map(g=>`<a class="mini" href="${href(g)}" data-id="${g.id}">${icon(g,'r'+g.id)}${esc(g.t)}</a>`).join('');
@@ -608,7 +645,7 @@ function chips(){
   $('#chips').innerHTML=FILTERS.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${st.filter==f}">${f}</button>`).join('');
 }
 function list(){
-  const q=$('#q').value.trim().toLowerCase();
+  const q=$('#q').value.trim().toLowerCase();document.body.classList.toggle('searching',!!q); // Treffer direkt unter der Leiste
   let L=GAMES.filter(g=>{
     if(q&&!(g.t+' '+g.d+' '+g.g).toLowerCase().includes(q))return false;
     const f=st.filter;
@@ -636,7 +673,7 @@ function list(){
     <div class="meta"><div class="ttl"><a href="${href(g)}" data-id="${g.id}">${esc(g.t)}</a></div><p>${esc(g.d)}</p>
     <div class="tags">${isNew(g)?'<span class="tag new">Neu</span>':''}<span class="tag">${esc(g.g)}</span><span class="tag">${esc(g.p)}</span><span class="tag" title="Letztes Update: ${fullTime(g.up)}">${vlab(g)?vlab(g)+' · ':''}${when(g.up)}</span>${g.shared?'<span class="tag">geteilt</span>':''}${(play.g[g.id]||{}).ms?`<span class="tag" title="Spielzeit auf diesem iPad">⏱ ${dur(play.g[g.id].ms)}</span>`:''}${stars(g.id)?`<span class="tag" title="Deine Bewertung" aria-label="${stars(g.id)} von 5 Sternen">★ ${stars(g.id)}</span>`:''}${st.sort=='rate'&&!stars(g.id)?'<span class="tag nr">nicht bewertet</span>':''}${st.sort=='time'&&!((play.g[g.id]||{}).ms)?'<span class="tag nr">noch nicht gespielt</span>':''}</div></div>
   </article>`}).join('')+(st.filter=='Alle'&&!q?`<button class="add" data-new><span><span class="plus">+</span><b>Neues Spiel</b>Idee eingeben, Rückfragen klären, Auftrag an Claude Code</span></button>`:''):`<div class="empty">${st.filter=='Favoriten'&&!q?'Noch keine Favoriten – tippe auf das Herz eines Spiels.':'Kein Spiel gefunden.'}<br><button class="chip" id="reset">Alle zeigen</button></div>`;
-  $('#count').textContent=`${GAMES.length} Spiele · immer die neueste Version`;
+  $('#count').textContent=L.length==GAMES.length?`${L.length} Spiele · immer die neueste Version`:`${L.length} von ${GAMES.length} Spielen`;
 }
 function updates(){
   const U=GAMES.filter(g=>!g.shared).flatMap(g=>(g.log||[]).map(x=>({g,...x}))).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,10);
@@ -645,12 +682,19 @@ function updates(){
 function render(){hero();chips();list();$('#sort').value=st.sort;if(st.tab=='cloud')renderCloud()}
 
 /* ---------- Tab 2: Cloud & Verlauf ---------- */
+const tabY={}; // Scrollposition je Reiter
+function lens(){const b=$('.tab[aria-selected=true]'),n=$('.tabs').style;if(b&&b.offsetWidth){n.setProperty('--lx',b.offsetLeft+'px');n.setProperty('--lw',b.offsetWidth+'px')}}
+new ResizeObserver(lens).observe($('#tCloud'));addEventListener('resize',lens);
+const onScroll=()=>document.body.classList.toggle('scrolled',scrollY>12);addEventListener('scroll',onScroll,{passive:true});
 function setTab(t,scroll){
+  const old=st.tab;if(old!=t)tabY[old]=scrollY;
   st.tab=t=='cloud'?'cloud':'games';save();
   const c=st.tab=='cloud';
   $('#pGames').hidden=c;$('#pCloud').hidden=!c;
   $('#tGames').setAttribute('aria-selected',String(!c));$('#tCloud').setAttribute('aria-selected',String(c));
+  lens();
   if(c){closeTip();renderJobs();renderCloud()}
+  if(old!=st.tab&&!scroll)window.scrollTo(0,tabY[st.tab]||0);
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 const DAY=864e5,daysSince=iso=>Math.max(0,Math.floor((Date.now()-Date.parse(iso))/DAY));
@@ -874,7 +918,7 @@ function renderGlobal(){
 $('#gopt').addEventListener('click',e=>{const b=e.target.closest('[data-gscope]');if(!b)return;openSheet('global',null,b.dataset.gscope);drafts._gscope=b.dataset.gscope;saveDraft();
   const i=b.dataset.gidea,w=$('#wish');if(i&&w&&!w.value.includes(i)){w.value=(w.value.trim()?w.value.trim()+(/[.!?]$/.test(w.value.trim())?' ':', '):'')+i;w.dispatchEvent(new Event('input'))}});
 function renderCloud(){if($('#pCloud').hidden)return;renderGlobal();renderTips();renderQueue();renderKpis();renderChart();renderCare();renderPerf();renderPVerl();renderPlay();renderHist()}
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab,b.dataset.tab==st.tab)}); // aktiver Reiter nochmal → nach oben
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const t=st.tab=='cloud'?'games':'cloud';setTab(t);$(t=='cloud'?'#tCloud':'#tGames').focus()}});
 $('#peek').addEventListener('click',e=>{e.preventDefault();setTab('cloud',1)});
 $('#hGame').addEventListener('change',()=>{histN=25;$('#relRes').innerHTML='';renderHist()});
@@ -907,7 +951,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-id]');
   if(a){st.played[a.dataset.id]=Date.now();save();playStart(a.dataset.id);setTimeout(render,400)}
 });
-$('#q').addEventListener('input',()=>{if(st.tab=='cloud')setTab('games');list()});
+$('#q').addEventListener('input',()=>{if(st.tab=='cloud')setTab('games');list();if($('#q').value.trim())window.scrollTo(0,0)});
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;save();list()});
 /* ---------- Auftrag an Claude Code: Wunsch → Rückfragen → fertiger Prompt ---------- */
 const SUGG={
@@ -942,6 +986,7 @@ function toggleTip(b){
    <b>Deine Bewertung</b><div class="pstat">${starBtns(g.id,stars(g.id),'data-star')}</div>
    <b>Schon eingebaut</b><ul>${(g.f||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tacts"><button class="btn pri" data-tipedit="${g.id}">Verbessern</button>${(g.log||[]).length?`<button class="btn" data-relnotes="${g.id}">Release-Notizen kopieren</button>`:''}</div><div class="relres"></div>`;
   b.closest('.card').appendChild(d);b.closest('.card').classList.add('tipon');b.setAttribute('aria-expanded','true');openTip=d;
+  const over=12-(b.closest('.card').getBoundingClientRect().right-8-d.offsetWidth);if(over>0)d.style.right=8-over+'px'; // links am Rand: Blase ins Bild schieben
 }
 const DKEY='nygames.lib.draft.v1';
 let drafts={};try{drafts=JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){}
