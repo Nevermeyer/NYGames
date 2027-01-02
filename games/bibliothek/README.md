@@ -157,6 +157,17 @@ Startseite / Spielebibliothek für alle iPad-Spiele. Ein Tipp auf ein Cover öff
 
 Hinweis: 7.0 und 7.1 wurden zuerst nur live veröffentlicht und am 20.12.2026 aus der Live-Fassung (Version `1797786255-2929`) ins Repo übernommen. Die Beschreibungen oben stammen aus dem Verlauf der Seite, nicht aus einem eigenen Release-Plan.
 
+## Release 8.0 (fertig): Liquid Glass
+
+- **Grundsatz (nach Apples Human Interface Guidelines):** Glas nur für die schwebende Bedienebene – Leiste, Info-Blase, Dialog, Bewertung, Hero-Tafel. Inhalte (Karten, Panels) liegen auf ruhigem, leicht durchscheinendem Material ohne Blur. Koralle nur für Hauptaktionen. Ecken konzentrisch (Karte 26 px, Cover 18 px bei 8 px Abstand).
+- **Eine schwebende Leiste** mit Logo, Reitern, Suche, Darstellung und „Neues Spiel“ bleibt beim Scrollen stehen (vorher auf dem iPad mini drei Zeilen, die wegscrollten). Eine Linse gleitet zum aktiven Reiter; erneutes Tippen scrollt nach oben, jeder Reiter merkt sich seine Scrollposition. Auf dem Handy schweben die Reiter unten.
+- **Licht hinter dem Glas:** Hintergrund in den Farben des Spiels aus der Hero-Kachel (`--a1` bis `--a3`, gesetzt in `hero()`).
+- **Suche:** blendet Hero und „Weiterspielen“ aus, Treffer stehen direkt unter der Leiste, mit Trefferzahl („8 von 19 Spielen“). Sortierung sitzt jetzt bei den Filtern.
+- **Info-Blase** mindestens 330 px breit, bleibt am linken Rand im Bild. Tippflächen in Dialogen und Info-Blase ab 44 px.
+- **Barrierefreiheit:** deckende Flächen bei „Transparenz reduzieren“ (sofern der Browser es meldet), „Kontrast erhöhen“ und ohne `backdrop-filter`; keine Bewegung bei „Bewegung reduzieren“.
+- **Technik:** Tokens `--glass`, `--glass2`, `--edge`, `--edge1`, `--blur`, `--spring`. Die drei Knöpfe je Karte haben keinen Blur mehr. Grenze: echte Lichtbrechung (SVG-Verzerrung im `backdrop-filter`) kann Safari nicht, deshalb Blur, Sättigung und Lichtkanten.
+- `LIB`, Oberfläche und Skript sind live und im Repo gleich. Live stehen mehr Spiele in `GAMES`/`PERF` als im Repo (Stand 02.01.2027), der Abgleich steht noch aus.
+
 ## Neues Spiel aufnehmen
 
 Im Array `GAMES` in `games/bibliothek/index.html` einen Eintrag ergänzen:
